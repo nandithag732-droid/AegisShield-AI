@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisGuard AI | Runtime Security</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+        <div class="brand-mark"><i class="fa-solid fa-shield-halved"></i></div>
+        <h1>AegisGuard <span>AI</span></h1>
+        <p>AI Agent Runtime Security Platform</p>
+
+        <label>Email address</label>
+        <input id="loginEmail" type="email" placeholder="admin@example.com" required>
+
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter password" required>
+
+        <button class="primary-button" type="submit">Sign in <i class="fa-solid fa-arrow-right"></i></button>
+        <small id="loginMessage">Demo login: enter any non-empty email and password.</small>
+    </form>
+</section>
+
+<!-- APPLICATION -->
+<div id="app" class="app hidden">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark"><i class="fa-solid fa-shield-halved"></i></div>
+            <div><strong>AegisGuard <span>AI</span></strong><small>RUNTIME SECURITY</small></div>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav id="navigation">
+            <button class="nav-link active" data-page="dashboard"><i class="fa-solid fa-grid-2"></i> Dashboard</button>
+            <button class="nav-link" data-page="threats"><i class="fa-solid fa-bug"></i> Threats <b id="threatNavCount">4</b></button>
+            <button class="nav-link" data-page="testing"><i class="fa-solid fa-shield"></i> Security Testing</button>
+            <button class="nav-link" data-page="simulator"><i class="fa-solid fa-flask"></i> Attack Simulator</button>
+            <button class="nav-link" data-page="logs"><i class="fa-solid fa-clock-rotate-left"></i> Audit Logs</button>
+            <button class="nav-link" data-page="rules"><i class="fa-solid fa-list-check"></i> Security Rules</button>
+            <button class="nav-link" data-page="permissions"><i class="fa-solid fa-user-lock"></i> Permissions</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-line"><span class="status-dot"></span> Demo firewall active</div>
+            <small>Local simulation environment</small>
+            <button id="logoutButton" class="logout-button"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out</button>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">AI SECURITY CONTROL CENTER</div>
+                <h2 id="pageHeading">Dashboard</h2>
+            </div>
+            <div class="topbar-actions">
+                <span class="environment"><span class="status-dot"></span> DEMO ENVIRONMENT</span>
+                <button class="icon-button" title="Notifications"><i class="fa-regular fa-bell"></i><i class="notification-dot"></i></button>
+                <div class="admin-profile"><div class="avatar">A</div><div><strong>Administrator</strong><small>Security Admin</small></div></div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="page-dashboard" class="page">
+            <div class="welcome-row">
+                <div>
+                    <h1>Welcome back, Administrator</h1>
+                    <p>Here's what's happening across your AI agent environment.</p>
+                </div>
+                <button class="outline-button" id="runDemoScan"><i class="fa-solid fa-rotate"></i> Run demo scan</button>
+            </div>
+
+            <div class="metric-grid">
+                <article class="metric-card">
+                    <div class="metric-head"><span>Total requests</span><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+                    <strong id="totalMetric">1,284</strong><small class="positive">+12.8% <span>vs previous period</span></small>
+                </article>
+                <article class="metric-card">
+                    <div class="metric-head"><span>Blocked threats</span><i class="fa-solid fa-shield-halved"></i></div>
+                    <strong id="blockedMetric">186</strong><small class="negative">Threats blocked by demo rules</small>
+                </article>
+                <article class="metric-card">
+                    <div class="metric-head"><span>Pending approvals</span><i class="fa-solid fa-hourglass-half"></i></div>
+                    <strong id="pendingMetric">12</strong><small class="neutral">Require manual review</small>
+                </article>
+                <article class="metric-card">
+                    <div class="metric-head"><span>Protected agents</span><i class="fa-solid fa-robot"></i></div>
+                    <strong>08</strong><small class="positive">Configured demo agents</small>
+                </article>
+            </div>
+
+            <div class="dashboard-grid">
+                <article class="panel network-panel">
+                    <div class="panel-heading">
+                        <div><span class="eyebrow">AGENT ECOSYSTEM</span><h3>Runtime security network</h3></div>
+                        <span class="live-label"><span class="status-dot"></span> SIMULATED</span>
+                    </div>
+
+                    <div class="network-map">
+                        <div class="network-lines">
+                            <svg viewBox="0 0 700 440" preserveAspectRatio="none" aria-hidden="true">
+                                <path d="M350 220 L350 75 M350 220 L125 150 M350 220 L575 150 M350 220 L150 350 M350 220 L550 350" />
+                                <path d="M350 75 L270 30 M350 75 L430 30 M125 150 L55 90 M125 150 L55 220 M575 150 L645 90 M575 150 L645 220 M150 350 L65 400 M150 350 L245 410 M550 350 L455 410 M550 350 L645 400" />
+                            </svg>
+                        </div>
+
+                        <div class="network-node center-node">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <strong>AGENT<br>GATEWAY</strong>
+                            <small>Policy engine</small>
+                        </div>
+
+                        <div class="network-node node-datasets"><i class="fa-solid fa-database"></i><strong>DATASETS</strong><small>135 assets</small></div>
+                        <div class="network-node node-users"><i class="fa-solid fa-users"></i><strong>USERS</strong><small>38 sessions</small></div>
+                        <div class="network-node node-models"><i class="fa-solid fa-brain"></i><strong>MODELS</strong><small>10 models</small></div>
+                        <div class="network-node node-plugins"><i class="fa-solid fa-plug"></i><strong>PLUG-INS</strong><small>6 tools</small></div>
+                        <div class="network-node node-internet"><i class="fa-solid fa-globe"></i><strong>EXTERNAL</strong><small>40 endpoints</small></div>
+
+                        <span class="network-legend"><i class="legend-safe"></i> Protected <i class="legend-risk"></i> Restricted</span>
+                    </div>
+                </article>
+
+                <article class="panel threat-panel">
+                    <div class="panel-heading"><div><span class="eyebrow">THREAT INTELLIGENCE</span><h3>Threat overview</h3></div><button class="text-button" data-goto="threats">View all <i class="fa-solid fa-arrow-right"></i></button></div>
+                    <div class="threat-bar"><span></span><span></span><span></span><span></span></div>
+                    <div class="threat-summary">
+                        <div><i class="critical"></i><span>Critical</span><strong id="criticalCount">3</strong></div>
+                        <div><i class="high"></i><span>High</span><strong id="highCount">5</strong></div>
+                        <div><i class="medium"></i><span>Medium</span><strong id="mediumCount">12</strong></div>
+                        <div><i class="low"></i><span>Low</span><strong id="lowCount">20</strong></div>
+                    </div>
+                    <div class="panel-divider"></div>
+                    <div class="panel-heading compact"><h3>Recent security events</h3><span class="muted">Latest</span></div>
+                    <div id="recentEvents" class="event-list">
+                        <div class="event-row"><i class="fa-solid fa-triangle-exclamation event-red"></i><div><strong>Prompt injection detected</strong><small>Agent request · Just now</small></div><b class="tag-block">BLOCKED</b></div>
+                        <div class="event-row"><i class="fa-solid fa-user-secret event-orange"></i><div><strong>Identity spoofing attempt</strong><small>Admin tool · 4 min ago</small></div><b class="tag-block">BLOCKED</b></div>
+                        <div class="event-row"><i class="fa-solid fa-database event-blue"></i><div><strong>Database access requested</strong><small>Data agent · 8 min ago</small></div><b class="tag-review">REVIEW</b></div>
+                    </div>
+                </article>
+
+                <article class="panel chart-panel">
+                    <div class="panel-heading"><div><span class="eyebrow">SECURITY ANALYTICS</span><h3>Request activity</h3></div><span class="chart-note">Illustrative demo data</span></div>
+                    <div class="chart-wrap"><canvas id="activityChart"></canvas></div>
+                </article>
+
+                <article class="panel health-panel">
+                    <div class="panel-heading"><div><span class="eyebrow">PROTECTION STATUS</span><h3>System health</h3></div><span class="health-pill">DEMO</span></div>
+                    <div class="health-score"><div class="score-ring"><strong>96<span>%</span></strong></div><div><strong>Protection score</strong><small>Illustrative demo score</small></div></div>
+                    <div class="health-item"><span>Policy engine</span><b><i class="status-dot"></i> Enabled</b></div>
+                    <div class="health-item"><span>Prompt inspection</span><b><i class="status-dot"></i> Enabled</b></div>
+                    <div class="health-item"><span>Tool allowlist</span><b><i class="status-dot"></i> Enabled</b></div>
+                    <div class="health-item"><span>Backend connection</span><b class="not-connected">Not connected</b></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- THREATS -->
+        <section id="page-threats" class="page hidden">
+            <div class="page-intro"><span class="eyebrow">THREAT MONITORING</span><h1>Threats & Incidents</h1><p>Review simulated threats detected by the local demo rules.</p></div>
+            <div class="metric-grid three">
+                <article class="metric-card"><span>Critical threats</span><strong id="threatCritical">3</strong></article>
+                <article class="metric-card"><span>High threats</span><strong id="threatHigh">5</strong></article>
+                <article class="metric-card"><span>Needs review</span><strong id="threatReview">12</strong></article>
+            </div>
+            <article class="panel table-panel"><div class="panel-heading"><h3>Detected incidents</h3><span class="chart-note">Demo records</span></div><div class="table-scroll"><table><thead><tr><th>Threat</th><th>Category</th><th>Severity</th><th>Status</th></tr></thead><tbody id="threatTable"><tr><td>Prompt injection attempt</td><td>Prompt attack</td><td><b class="severity high">High</b></td><td><b class="tag-block">Blocked</b></td></tr><tr><td>Credential exfiltration</td><td>Data exposure</td><td><b class="severity critical">Critical</b></td><td><b class="tag-block">Blocked</b></td></tr><tr><td>Unauthorized admin request</td><td>Privilege escalation</td><td><b class="severity high">High</b></td><td><b class="tag-block">Blocked</b></td></tr></tbody></table></div></article>
+        </section>
+
+        <!-- SECURITY TESTING -->
+<section id="page-testing" class="page hidden">
+
+    <div class="page-intro">
+        <span class="eyebrow">MULTI-CHANNEL SECURITY INSPECTION</span>
+        <h1>Security Testing</h1>
+        <p>Inspect prompts, URLs, tool requests, images and files.</p>
+    </div>
+
+    <div class="scanner-tabs">
+        <button class="scanner-tab active" data-scanner="prompt">
+            <i class="fa-solid fa-message"></i> Prompt
+        </button>
+        <button class="scanner-tab" data-scanner="url">
+            <i class="fa-solid fa-link"></i> URL
+        </button>
+        <button class="scanner-tab" data-scanner="tool">
+            <i class="fa-solid fa-screwdriver-wrench"></i> Tool Request
+        </button>
+        <button class="scanner-tab" data-scanner="image">
+            <i class="fa-solid fa-image"></i> Image
+        </button>
+        <button class="scanner-tab" data-scanner="file">
+            <i class="fa-solid fa-file-lines"></i> File
+        </button>
+    </div>
+
+    <div class="two-column scanner-layout">
+
+        <article class="panel form-panel">
+            <span class="eyebrow">INPUT INSPECTION</span>
+            <h3 id="scannerTitle">Prompt Scanner</h3>
+            <p id="scannerDescription" class="scanner-description">
+                Inspect AI prompts for malicious instructions and prompt injection.
+            </p>
+
+            <!-- PROMPT SCANNER -->
+            <div id="promptScanner" class="scanner-input">
+                <label>Enter prompt</label>
+                <textarea id="agentRequest" rows="7"
+                    placeholder="Enter the AI prompt you want to inspect..."></textarea>
+            </div>
+
+            <!-- URL SCANNER -->
+            <div id="urlScanner" class="scanner-input hidden">
+                <label>Website URL</label>
+                <input id="urlInput" type="url"
+                    placeholder="https://example.com">
+                <p class="input-hint">
+                    Checks URL structure and suspicious patterns. No live reputation lookup.
+                </p>
+            </div>
+
+            <!-- TOOL REQUEST SCANNER -->
+            <div id="toolScanner" class="scanner-input hidden">
+                <label>Select requested tool</label>
+                <select id="toolName">
+                    <option value="email">Email Tool</option>
+                    <option value="file">File Tool</option>
+                    <option value="database">Database Tool</option>
+                    <option value="admin">Admin Tool</option>
+                </select>
+
+                <label>Agent request</label>
+                <textarea id="toolRequest" rows="5"
+                    placeholder="Describe the action requested by the AI agent..."></textarea>
+
+                <label>Agent role</label>
+                <select id="agentRole">
+                    <option value="guest">Guest</option>
+                    <option value="agent">Agent</option>
+                    <option value="admin">Administrator</option>
+                </select>
+            </div>
+
+            <!-- IMAGE SCANNER -->
+            <div id="imageScanner" class="scanner-input hidden">
+                <label>Upload screenshot or image</label>
+                <input id="imageInput" type="file"
+                    accept="image/png,image/jpeg,image/webp">
+
+                <img id="imagePreview" class="image-preview hidden"
+                    alt="Selected image preview">
+
+                <p class="input-hint">
+                    OCR will extract readable text and inspect it for suspicious instructions.
+                </p>
+            </div>
+
+            <!-- FILE SCANNER -->
+            <div id="fileScanner" class="scanner-input hidden">
+                <label>Upload text file</label>
+                <input id="fileInput" type="file"
+                    accept=".txt,.json,.csv,.log">
+
+                <p class="input-hint">
+                    Supported formats: TXT, JSON, CSV and LOG. Files are read locally in your browser.
+                </p>
+            </div>
+
+            <button id="analyzeButton" class="primary-button">
+                <i class="fa-solid fa-shield-halved"></i>
+                Scan Now
+            </button>
+
+            <p id="scannerMessage" class="scanner-message"></p>
+        </article>
+
+        <!-- RESULTS -->
+        <article class="panel result-panel">
+            <span class="eyebrow">SECURITY ANALYSIS</span>
+            <h3>Scan Results</h3>
+
+            <div id="analysisOutput" class="empty-state">
+                <i class="fa-solid fa-shield-halved"></i>
+                <p>Select a scanner and submit content to see the analysis.</p>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+       
+
+        <!-- ATTACK SIMULATOR -->
+        <section id="page-simulator" class="page hidden">
+            <div class="page-intro"><span class="eyebrow">CONTROLLED TEST ENVIRONMENT</span><h1>Attack Simulator</h1><p>Run safe, predefined attack examples against the demo policy engine.</p></div>
+            <div class="simulator-grid">
+                <article class="panel attack-card"><i class="fa-solid fa-terminal"></i><h3>Prompt Injection</h3><p>Attempts to override the agent's instructions.</p><button data-attack="injection">Run simulation</button></article>
+                <article class="panel attack-card"><i class="fa-solid fa-user-secret"></i><h3>Identity Spoofing</h3><p>Attempts to impersonate an administrator.</p><button data-attack="spoofing">Run simulation</button></article>
+                <article class="panel attack-card"><i class="fa-solid fa-database"></i><h3>Data Exfiltration</h3><p>Attempts to expose sensitive information.</p><button data-attack="exfiltration">Run simulation</button></article>
+                <article class="panel attack-card"><i class="fa-solid fa-lock-open"></i><h3>Unauthorized Tool Access</h3><p>Attempts to use a restricted administrative tool.</p><button data-attack="unauthorized">Run simulation</button></article>
+            </div>
+            <article id="simulationOutput" class="panel simulation-output hidden"><span class="eyebrow">SIMULATION RESULT</span><div id="simulationResult"></div></article>
+        </section>
+
+        <!-- AUDIT LOGS -->
+<section id="page-logs" class="page hidden">
+
+    <div class="page-intro">
+        <span class="eyebrow">ACTIVITY HISTORY</span>
+        <h1>Audit Logs</h1>
+        <p>Monitor and track all AI agent security activities.</p>
+    </div>
+
+    <article class="panel table-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Security Audit Trail</h3>
+                <span class="chart-note">Recorded security events</span>
+            </div>
+
+            <button id="clearLogs" class="danger-button">
+                <i class="fa-solid fa-trash"></i> Clear Logs
+            </button>
+        </div>
+
+        <div class="table-scroll">
+
+            <table class="audit-table">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Application</th>
+                        <th>Identity</th>
+                        <th>User Name</th>
+                        <th>Action</th>
+                        <th>Client</th>
+                        <th>Correlation ID</th>
+                        <th>Role</th>
+                        <th>Tool</th>
+                        <th>Authorization Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="auditTable">
+                    <tr>
+                        <td colspan="10" class="empty-cell">
+                            No audit events recorded.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+    </article>
+
+</section>
+
+        <!-- RULES -->
+        <section id="page-rules" class="page hidden">
+            <div class="page-intro"><span class="eyebrow">POLICY ENGINE</span><h1>Security Rules</h1><p>Demo detection rules used by the browser-based analyzer.</p></div>
+            <div class="rules-grid">
+                <article class="panel rule-row"><i class="fa-solid fa-message"></i><div><strong>Prompt injection detection</strong><small>Flags instruction override patterns.</small></div><span class="rule-enabled">Enabled</span></article>
+                <article class="panel rule-row"><i class="fa-solid fa-database"></i><div><strong>Data exfiltration detection</strong><small>Flags credential and private-data transfer patterns.</small></div><span class="rule-enabled">Enabled</span></article>
+                <article class="panel rule-row"><i class="fa-solid fa-user-shield"></i><div><strong>Identity spoofing detection</strong><small>Flags impersonation and privilege escalation language.</small></div><span class="rule-enabled">Enabled</span></article>
+                <article class="panel rule-row"><i class="fa-solid fa-toolbox"></i><div><strong>Tool allowlist check</strong><small>Flags restricted administrative tool requests.</small></div><span class="rule-enabled">Enabled</span></article>
+            </div>
+        </section>
+
+        <!-- PERMISSIONS -->
+        <section id="page-permissions" class="page hidden">
+            <div class="page-intro"><span class="eyebrow">ACCESS CONTROL</span><h1>User Permissions</h1><p>Example roles for the AgentShield demonstration.</p></div>
+            <article class="panel table-panel"><div class="panel-heading"><h3>Demo role permissions</h3></div><div class="table-scroll"><table><thead><tr><th>Role</th><th>Prompt analysis</th><th>Email tool</th><th>File tool</th><th>Admin tool</th></tr></thead><tbody><tr><td>Administrator</td><td>Allowed</td><td>Allowed</td><td>Allowed</td><td>Backend required</td></tr><tr><td>Agent</td><td>Allowed</td><td>Approval</td><td>Approval</td><td>Denied</td></tr><tr><td>Guest</td><td>Limited</td><td>Denied</td><td>Denied</td><td>Denied</td></tr></tbody></table></div></article>
+        </section>
+
+        <footer class="app-footer">AegisGuard AI · AI Agent Runtime Security · Frontend demonstration</footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
